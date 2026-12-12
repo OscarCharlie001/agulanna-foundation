@@ -1,5 +1,5 @@
 /* Agulanna Impact Foundation — site script
-   Base: Obinna's Claude Code design. Integrated: mailto forms, bank copy,
+   Base: Obinna's Claude Code design. Integrated: mailto forms,
    verified metrics, timeline progress, accessible motion. No dependencies. */
 (function () {
   'use strict';
@@ -96,8 +96,23 @@
       });
       btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
       updateDonateImpact(true);
+      updateBankRequest();
     });
   });
+
+  function bankDetailsMailto(amount) {
+    var subject = 'Donation – Request for Bank Details';
+    var body = 'Please send the Agulanna Impact Foundation\'s official bank account details for my donation.\n\n' +
+      'Donor name: \n' +
+      'Amount: ' + amount + '\n' +
+      'Preferred name on receipt: \n\n' +
+      '— Sent from agulannafoundation.org';
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function updateBankRequest() {
+    var link = document.getElementById('requestBank');
+    if (link) link.href = bankDetailsMailto(selectedAmount);
+  }
 
   // ── CLIPBOARD ──
   function copyText(text) {
@@ -127,13 +142,6 @@
       label.innerHTML = label.getAttribute('data-' + currentLang) || original;
     }, 2400);
   }
-
-  // Bank account copy
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      copyText(btn.getAttribute('data-copy')).then(function (ok) { flashButton(btn, ok); });
-    });
-  });
 
   // ── MAILTO FORMS ──
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
@@ -309,7 +317,7 @@
     reveal('.trust-item', {stagger: 80, distance: '16px', duration: 0.5});
     reveal('.program-card', {stagger: 90, distance: '24px'});
     reveal('.feature-figure', {stagger: 140, distance: '28px', duration: 0.8});
-    reveal('.story-card', {stagger: 100, distance: '24px'});
+    reveal('.commitment-card', {stagger: 100, distance: '24px'});
     reveal('.t-step', {stagger: 120, distance: '20px'});
     reveal('.apply-steps li', {stagger: 80, distance: '16px'});
     reveal('.bank-card', {distance: '20px', duration: 0.7});
@@ -329,4 +337,5 @@
   var saved = 'en';
   try { saved = localStorage.getItem('af-lang') || 'en'; } catch (e) { saved = 'en'; }
   if (saved !== 'en') setLang(saved); else updateDonateImpact(false);
+  updateBankRequest();
 })();

@@ -64,7 +64,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .trust-icon{width:36px;height:36px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
 
 /* ── SECTIONS shared ── */
-section{padding:5rem 5%}
+section{padding:5rem 5%;scroll-margin-top:80px}
 .section-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:.6rem}
 .section-title{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:1.2rem}
 .section-lead{font-size:1.05rem;color:var(--gray);max-width:600px;line-height:1.75}
@@ -111,14 +111,14 @@ section{padding:5rem 5%}
 .impact-num .plus,.impact-num>span:last-child:not([id]){color:var(--amber-lt)}
 .impact-label{font-size:.82rem;color:rgba(255,255,255,.7);margin-top:.4rem;line-height:1.4}
 
-/* ── STORIES ── */
-#stories{background:var(--cream)}
-.stories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
-.story-card{background:var(--white);padding:2rem;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-.story-stars{color:var(--amber);font-size:1rem;margin-bottom:1rem;letter-spacing:.1em}
-.story-text{font-size:.9rem;color:var(--ink);line-height:1.75;font-style:italic;margin-bottom:1.2rem}
-.story-name{font-weight:700;font-size:.85rem;color:var(--purple)}
-.story-role{font-size:.78rem;color:var(--gray)}
+/* ── COMMITMENTS ── */
+#commitments{background:var(--cream)}
+.commitments-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:2.5rem}
+.commitment-card{background:var(--white);padding:1.7rem 1.5rem 1.6rem;border-radius:8px;border:1px solid var(--line);box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;min-width:0}
+.commitment-mark{font-family:var(--serif);font-size:1.6rem;font-weight:900;color:var(--amber);line-height:1;margin-bottom:.85rem}
+.commitment-card h3{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:.55rem;line-height:1.3;overflow-wrap:break-word}
+.commitment-card p{font-size:.88rem;color:var(--gray);line-height:1.65;overflow-wrap:break-word}
+.commitments-note{margin:2rem auto 0;max-width:680px;text-align:center;font-size:.95rem;color:var(--gray);line-height:1.7}
 
 /* ── APPLY ── */
 #apply{background:var(--white)}
@@ -260,12 +260,9 @@ a.nav-brand{text-decoration:none}
 @media(max-width:900px){.impact-layout{grid-template-columns:1fr;gap:2rem}}
 @media(max-width:420px){.impact-layout .impact-grid{grid-template-columns:1fr}}
 
-/* ── Story cards ── */
-.story-card{position:relative;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .35s}
-.story-card::before{content:"\201C";position:absolute;top:.4rem;right:1.3rem;font-family:var(--serif);font-size:4.6rem;line-height:1;color:var(--purple);opacity:.12;pointer-events:none}
-.story-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,14,13,.1);border-color:rgba(109,40,217,.35)}
-.story-person{display:flex;align-items:center;gap:.8rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--line)}
-.story-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--amber));color:var(--white);font-weight:700;font-size:.8rem;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* ── Commitment cards ── */
+.commitment-card{transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .35s}
+.commitment-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,14,13,.1);border-color:rgba(109,40,217,.35)}
 
 /* ── Forms (shared) ── */
 .apply-form{text-align:left;margin:.5rem 0 0}
@@ -293,24 +290,12 @@ form .mc-btn:hover{background:rgba(255,255,255,.08);border-color:var(--white)}
 .bank-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:1.8rem 1.8rem 1.6rem 2rem;margin:2.2rem auto 1rem;max-width:540px;text-align:left;box-shadow:0 10px 30px rgba(15,14,13,.06);position:relative;overflow:hidden}
 .bank-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--purple),var(--amber))}
 .bank-card h3{font-family:var(--serif);font-size:1.3rem;margin-bottom:.8rem}
-.bank-list{margin:0}
-.bank-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.65rem 0;border-bottom:1px dashed var(--line);font-size:.92rem}
-.bank-row dt{color:var(--gray)}
-.bank-row dd{font-weight:600;text-align:right;margin:0}
-.acct-num{font-family:var(--serif);font-size:1.55rem;letter-spacing:.08em;color:var(--purple)}
-.copy-btn{display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:1.2rem;width:100%;background:var(--purple);color:var(--white);border:none;padding:.9rem 1.2rem;border-radius:6px;font-weight:600;font-size:.95rem;cursor:pointer;font-family:var(--sans);transition:background .2s,transform .15s}
-.copy-btn:hover{background:var(--purple-lt)}
-.copy-btn:active{transform:scale(.98)}
-.copy-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.copy-btn .ico-check{display:none}
-.copy-btn.is-copied{background:var(--ink2)}
-.copy-btn.is-copied .ico-copy{display:none}
-.copy-btn.is-copied .ico-check{display:block;color:var(--amber-lt)}
-.copy-btn .ico-check path{stroke-dasharray:16;stroke-dashoffset:16}
-.copy-btn.is-copied .ico-check path{animation:draw .35s var(--ease-out) forwards}
-.bank-note{font-size:.86rem;color:var(--gray);line-height:1.65;margin-top:1rem}
+.bank-lead{font-size:.95rem;color:#374151;line-height:1.7;margin:0 0 1.2rem}
+.bank-card .btn-primary{display:flex;align-items:center;justify-content:center;width:100%;text-align:center}
+.bank-ack{font-size:.9rem;font-weight:600;color:var(--ink);line-height:1.55;margin:1rem 0 0}
+.bank-note{font-size:.86rem;color:var(--gray);line-height:1.65;margin-top:.7rem}
 .bank-note a,.text-link{color:var(--purple);font-weight:600}
-.donate-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+@media(max-width:480px){.bank-card{padding:1.35rem 1.15rem 1.25rem 1.35rem}}
 
 /* ── Founder ── */
 .founder-bio{color:#374151;font-size:.98rem;line-height:1.8;margin:0 0 1.25rem;max-width:660px}
@@ -336,7 +321,6 @@ form .mc-btn:hover{background:rgba(255,255,255,.08);border-color:var(--white)}
 
 /* ── Layout refinements ── */
 .nav-brand span{margin-left:.3em}
-.stories-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 @media(min-width:1000px){.programs-grid{grid-template-columns:repeat(3,1fr)}}
 .nl-form button{width:auto}
 .nl-form input{background:rgba(255,255,255,.95);color:var(--ink);margin-bottom:0}
